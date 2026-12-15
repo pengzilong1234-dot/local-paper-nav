@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>文献导航 · 示例库</title>
+<style>
+:root{--ink:#19333b;--muted:#64777b;--teal:#146b68;--pale:#eaf3f0;--line:#dce5e1;--paper:#f5f6f2;--gold:#a87535}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit}
+button,a,input,select{touch-action:manipulation}
+button{cursor:pointer}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c09754;outline-offset:3px}
+button{color:inherit}
+aside{position:fixed;inset:0 auto 0 0;width:244px;background:#fff;border-right:1px solid var(--line);padding:28px 19px;overflow:auto;z-index:3}
+.brand{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:750;margin:0 8px 27px}
+.brand-icon{display:grid;place-items:center;width:33px;height:37px;background:var(--teal);border-radius:3px;color:#fff;font-family:Georgia,serif;font-size:25px}
+.nav-label{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin:25px 12px 9px}
+.navbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;text-align:left;border-radius:7px;padding:9px 12px;font-size:14px;margin:2px 0}
+.navbtn:hover{background:#f0f4f1}
+.navbtn.active{background:var(--pale);color:var(--teal);font-weight:700}
+.navbtn small{font-size:11px;color:var(--muted);padding-left:8px}
+.side-footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin:26px 9px 0;padding-top:15px}
+.side-footer button{border:0;background:none;color:var(--teal);padding:4px 0;text-align:left;font-size:12px}
+main{margin-left:244px;padding:35px 44px 70px;max-width:1660px}
+.mast{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--teal);font-weight:700}
+h1{font-size:34px;letter-spacing:-1px;margin:5px 0 0;font-weight:750}
+.subtitle{margin:5px 0 24px;color:var(--muted)}
+.inventory{font-size:12px;color:var(--muted);text-align:right;padding-top:13px;white-space:nowrap}
+.inventory strong{font-size:20px;color:var(--ink);font-weight:600}
+.focus-card{display:grid;grid-template-columns:minmax(0,1fr) 230px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;margin:0 0 28px;overflow:hidden}
+.focus-main{padding:24px 28px}
+.focus-top{display:flex;justify-content:space-between;gap:12px;color:var(--teal);font-size:12px}
+.focus-title{font-size:23px;line-height:1.5;margin:8px 0;font-weight:700}
+.focus-en{max-width:900px;color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 15px}
+.focus-side{background:#f0f5f1;border-left:1px solid var(--line);padding:25px 23px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.focus-side small{color:var(--muted)}
+.focus-side a{font-size:13px;line-height:1.5}
+.focus-side b{font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 13px;color:var(--ink);font-size:13px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f0f4f1;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:white}
+.btn.text{border:0;background:none;color:var(--teal);padding-left:0}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.search-panel{position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0 14px}
+.searchbox{display:flex;align-items:center;border:1.5px solid #91ada5;border-radius:8px;background:#fff;padding:0 14px;gap:12px;box-shadow:0 3px 12px #203b3605}
+.searchbox>span{font-size:25px;color:var(--teal);line-height:1}
+.searchbox input{width:100%;min-width:0;outline:none;border:0;background:none;padding:13px 0;font-size:16px;color:var(--ink)}
+.searchbox:focus-within{outline:2px solid #146b6833}
+.searchbox .clear{border:0;background:#f2f5f2;border-radius:4px;font-size:12px;padding:4px 8px;white-space:nowrap}
+.key{border:1px solid var(--line);border-radius:4px;font-size:11px;padding:0 6px;color:var(--muted)}
+.quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 12px;font-size:12px;color:var(--muted)}
+.chip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:3px 10px;font-size:12px;color:var(--teal)}
+.chip:hover{background:var(--pale)}
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+select{border:1px solid var(--line);border-radius:5px;padding:5px 9px;background:#fff;color:var(--ink);font-size:12px;max-width:190px}
+.filters .spacer{flex:1}
+.filter-reset{border:0;background:none;color:var(--teal);font-size:12px;padding:5px 0}
+.result-head{display:flex;justify-content:space-between;align-items:center;margin:12px 0 14px;gap:10px}
+h2{font-size:19px;margin:0}
+.result-count{font-size:12px;color:var(--muted)}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.paper{background:white;border:1px solid var(--line);border-radius:8px;padding:20px 22px;display:flex;flex-direction:column;min-width:0;transition:border-color .15s,box-shadow .15s}
+.paper:hover{border-color:#abc2b9;box-shadow:0 4px 14px #183a3010}
+.paper-top{display:flex;gap:9px;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.kind{font-size:10px;letter-spacing:.6px;border:1px solid var(--line);padding:0 5px;border-radius:3px;color:var(--teal)}
+.star{border:0;background:none;font-size:21px;line-height:1;padding:2px 0 2px 8px;color:#95a5a3}
+.star.saved{color:var(--gold)}
+.paper h3{font-size:16px;line-height:1.55;font-weight:650;margin:0 0 8px;overflow-wrap:anywhere}
+.paper h3 button{padding:0;border:0;background:none;text-align:left;font:inherit;line-height:inherit;color:inherit}
+.english{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}
+.note{font-size:12px;line-height:1.65;color:#4c666a;margin:0 0 12px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;margin-bottom:13px}
+.tag{border:0;background:#f0f5f2;border-radius:3px;color:#48726d;font-size:11px;padding:2px 7px}
+.paper-foot{border-top:1px solid #edf0eb;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.paper-foot .btn{font-size:12px;padding:5px 10px}
+.paper-foot small{font-size:11px;color:var(--muted)}
+.empty{background:#fff;border:1px dashed #b6c8c0;border-radius:9px;padding:38px;text-align:center}
+.empty p{color:var(--muted);font-size:14px}
+.pagination{display:flex;justify-content:center;align-items:center;gap:18px;margin:25px 0;font-size:13px;color:var(--muted)}
+.pagination button:disabled{opacity:.35;cursor:default}
+.tip{font-size:12px;color:var(--muted);margin-top:30px;border-top:1px solid var(--line);padding-top:15px}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;width:min(760px,calc(100% - 28px));max-height:88vh;color:var(--ink);box-shadow:0 20px 90px #102a2b40}
+dialog::backdrop{background:#16333766;backdrop-filter:blur(2px)}
+.dialog-body{padding:26px 30px}
+.dialog-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.close{border:0;background:#eff3ef;border-radius:5px;width:30px;height:30px;font-size:20px;flex-shrink:0}
+.detail-title{font-size:23px;line-height:1.5;margin:10px 0}
+.detail-en{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.detail-label{font-size:12px;color:var(--muted);letter-spacing:1px;margin:24px 0 8px}
+.file-row{background:#f4f6f2;border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:9px}
+.file-row p{font-size:12px;overflow-wrap:anywhere;color:var(--muted);margin:5px 0 10px}
+.file-row a{font-size:13px}
+.detail-links{display:grid;gap:8px}
+.detail-links a{border-bottom:1px solid var(--line);padding:7px 0}
+.detail-alias{font-size:13px;color:var(--muted)}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:6px;z-index:20;font-size:13px}
+.mobile-nav{display:none}
+.storage-warning{font-size:12px;background:#fff3df;padding:9px 12px;color:#78551e;border-radius:5px;margin-bottom:12px}
+.folder-label{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin:0 0 9px}
+noscript{display:block;background:#fff0dc;padding:25px}
+
+@media(min-width:1650px){.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:1100px){aside{width:210px;padding:22px 12px}
+main{margin-left:210px;padding:28px 25px}
+.focus-card{grid-template-columns:1fr}
+.focus-side{border-left:0;border-top:1px solid var(--line);padding:14px 25px;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:15px}
+.focus-side small{display:none}
+.result-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:720px){aside{position:static;width:auto;height:auto;padding:15px;border:0;border-bottom:1px solid var(--line)}
+.brand{margin:0;font-size:16px}
+.brand-icon{height:29px;width:27px;font-size:21px}
+.sidebar-content{display:none}
+.mobile-nav{display:block;width:100%;max-width:none;margin-top:12px}
+main{margin:0;padding:22px 15px}
+h1{font-size:29px}
+.inventory{display:none}
+.focus-main{padding:19px}
+.focus-title{font-size:20px}
+.focus-top{font-size:11px}
+.focus-side{padding:13px 19px}
+.search-panel{padding-top:8px}
+.searchbox{padding:0 10px;gap:8px}
+.searchbox input{font-size:14px}
+.key{display:none}
+.quick{gap:6px}
+.paper{padding:17px}
+.filters{gap:7px}
+.filters label{font-size:11px}
+select{max-width:150px}
+.filters .spacer{display:none}
+.result-head{align-items:flex-start}
+.result-count{max-width:140px;text-align:right}
+.dialog-body{padding:20px}
+.detail-title{font-size:19px}
+.subtitle{font-size:13px}
+}
+
+.scope-control{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:8px 0}
+.scope-control button[aria-pressed=true]{background:var(--pale);font-weight:700}
+
+body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+
+.focus-main,.paper,.meta,.focus-top span,.focus-side,.navbtn,.focus-title,.detail-title,.detail-en,.dialog-body,.file-row,.tag{overflow-wrap:anywhere;min-width:0}
+
+.focus-top span{text-align:right}
+.focus-top b{flex:none}
+
+.quick button,.tag{white-space:normal;text-align:left}
+
+@media(max-width:720px){.scope-control{flex-wrap:wrap}
+.result-grid,.focus-card{grid-template-columns:minmax(0,1fr)}
+.focus-top{flex-wrap:wrap}
+.result-head{flex-wrap:wrap;gap:8px}
+}
+
+
+
+.library-mark{display:inline-block;letter-spacing:.5px;font-weight:500;border:1px solid #bcdad3;background:#edf6f2;padding:0 6px;border-radius:4px;vertical-align:middle;margin-left:6px}
+
+.preview-content{line-height:1.95;white-space:pre-line;overflow-wrap:anywhere;margin:10px 0 25px}
+
+.preview-caption{display:flex;align-items:center;gap:9px;color:var(--teal);font-size:13px}
+
+.preview-caption:before{content:"";width:14px;height:2px;background:var(--teal)}
+
+.file-row a,.file-row p{overflow-wrap:anywhere}
+
+#detailBody h2{overflow-wrap:anywhere}
+.eyebrow{line-height:1.8}
+
+@media(max-width:720px){.eyebrow{font-size:10px;letter-spacing:1.4px}
+.library-mark{margin-left:3px}
+}
+
+</style></head><body>
+<aside>
+<div class="brand"><span class="brand-icon">文</span><span>研究文献库</span></div>
+<select class="mobile-nav" id="mobileNav" aria-label="导航分类"></select>
+<div class="sidebar-content">
+<nav id="views" aria-label="常用入口"></nav>
+<div class="nav-label">研究主题 · 可交叉归类</div>
+<nav id="topics" aria-label="研究主题"></nav>
+<div class="side-footer">
+<div id="indexInfo"></div>
+<div>示例题录 · 离线浏览</div>
+<button id="exportButton">导出收藏与最近记录</button><br>
+<button id="importButton">导入记录</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div></aside>
+<main>
+<header class="mast">
+<div>
+<div class="eyebrow">LOCAL RESEARCH LIBRARY <span class="library-mark">示例库</span></div>
+<h1>文献导航</h1>
+<p class="subtitle">原文、阅读笔记与分析结果，放在同一个入口。</p></div>
+<div class="inventory" id="inventory"></div></header>
+<div id="storageWarning" class="storage-warning" hidden>当前浏览器无法保存本地记录，搜索与预览仍可使用。</div>
+<section id="focus" class="focus-card" aria-label="正在阅读"></section>
+<section class="search-panel" aria-label="文献检索">
+<div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="搜索作者、题目或记忆词，例如：探针间距" aria-label="搜索作者、题目或中文主题">
+<button id="clearSearch" class="clear" hidden>清空</button><span class="key">/</span></div>
+<div id="quick" class="quick" hidden></div>
+<div class="filters">
+<label>类型 <select id="typeFilter" aria-label="文件类型">
+<option value="">全部</option>
+<option value="pdf">论文 PDF</option>
+<option value="html">解读 / 报告 HTML</option>
+<option value="md">阅读笔记 MD</option>
+<option value="pptx">汇报 PPT</option></select></label>
+<label>年份 <select id="yearFilter" aria-label="年份">
+<option value="">全部年份</option></select></label>
+<label>期刊 / 会议 <select id="journalFilter" aria-label="期刊">
+<option value="">全部期刊 / 会议</option></select></label>
+<label>原目录 <select id="folderFilter" aria-label="原目录">
+<option value="">全部目录</option></select></label><span class="spacer"></span>
+<select id="sort" aria-label="排序">
+<option value="relevance">相关性优先</option>
+<option value="year">年份从新到旧</option>
+<option value="author">作者 A–Z</option></select>
+<button class="filter-reset" id="reset">重置全部</button></div></section>
+<div id="scopeControl" class="scope-control" hidden><span>搜索范围</span>
+<button class="chip" id="searchAll" type="button">全部文献</button>
+<button class="chip" id="searchWithin" type="button">当前主题</button></div>
+<div class="result-head">
+<h2 id="resultTitle">全部文献与资料</h2><span id="resultCount" class="result-count" role="status" aria-live="polite"></span></div>
+<section id="results" class="result-grid" aria-label="检索结果"></section>
+<div id="empty" class="empty" hidden></div>
+<div id="pagination" class="pagination"></div>
+<p class="tip">本页为文献导航样板，题录与数据均为虚构示例。收藏与最近打开的记录保存在当前浏览器。</p>
+<noscript>当前浏览器禁用了 JavaScript，请启用后使用搜索。论文文件仍保留在原目录中。</noscript></main>
+<dialog id="detail">
+<div class="dialog-body" id="detailBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="catalogData" type="application/json">
+{
+  "demo": true,
+  "generated": "2026-12-14",
+  "topics": {
+    "t0": "霍尔推力器",
+    "t1": "阴极与电子源",
+    "t2": "放电与等离子体源",
+    "t3": "EDI / ECDI 演化与饱和",
+    "t4": "波间耦合与电子输运",
+    "t5": "离子声波与离子动力学",
+    "t6": "呼吸振荡与辐条",
+    "t7": "探针与色散诊断",
+    "t8": "数值模拟",
+    "t9": "数据分析方法"
+  },
+  "quick": [
+    "探针间距",
+    "波间耦合",
+    "Lin PSST",
+    "呼吸振荡",
+    "离子声波"
+  ],
+  "aliasGroups": [],
+  "items": [
+    {
+      "id": "sample-1",
+      "title": "Probe Spacing and Dispersion Measurements of Ion Acoustic Waves",
+      "label": "探针间距如何影响离子声波的色散测量",
+      "authors": [
+        "Ming Lin (林明)",
+        "Iris Reed"
+      ],
+      "author": "",
+      "type": "pdf",
+      "year": "2026",
+      "journal": "Plasma Sources Science and Technology",
+      "note": "比较三组探针间距对应的相位差，讨论如何识别空间混叠。",
+      "aliases": [
+        "探针间距",
+        "空间混叠",
+        "相位差",
+        "双探针",
+        "离子声波"
+      ],
+      "topics": [
+        "t7",
+        "t5",
+        "t9"
+      ],
+      "path": "论文/诊断/2026 - 探针间距如何影响离子声波的色散测量.pdf",
+      "folder": "论文/诊断",
+      "related": [
+        "笔记/2026 - 双探针测量的相位差笔记.md",
+        "分析/2026 - 三组探针间距的相位差对照.html"
+      ],
+      "preview": "用两支探针记录同一波动时，增大探针间距会使相位差更容易分辨，也会增加相位跨过一个周期的可能。本文选取三组探针间距，对照各频段的互谱相位与相干性，并用不同间距反演的波数是否一致来识别空间混叠。",
+      "group": "spacing"
+    },
+    {
+      "id": "sample-2",
+      "title": "Low-Frequency Breathing Oscillations in a Laboratory Hall Thruster",
+      "label": "霍尔推力器中的低频呼吸振荡",
+      "authors": [
+        "Yun He",
+        "Noah Finch"
+      ],
+      "author": "",
+      "type": "pdf",
+      "year": "2026",
+      "journal": "Physics of Plasmas",
+      "note": "把放电电流和发光信号按周期对齐，比较两者的相位关系。",
+      "aliases": [
+        "呼吸振荡",
+        "电流波形",
+        "周期平均"
+      ],
+      "topics": [
+        "t0",
+        "t6"
+      ],
+      "path": "论文/推力器/2026 - 霍尔推力器中的低频呼吸振荡.pdf",
+      "folder": "论文/推力器",
+      "related": [
+        "汇报/2025 - 呼吸振荡组会汇报.pptx"
+      ],
+      "preview": "同步采集放电电流与通道出口的发光信号，以电流峰值作为每个振荡周期的时间基准。对齐后的光强序列用于比较电离区在一个周期内的位置变化，并检验相位差对平均窗口的敏感性。"
+    },
+    {
+      "id": "sample-3",
+      "title": "Discharge Patterns during Hollow Cathode Ignition",
+      "label": "空心阴极点火过程中的放电形态",
+      "authors": [
+        "Iris Reed",
+        "Ming Lin (林明)"
+      ],
+      "author": "",
+      "type": "pdf",
+      "year": "2025",
+      "journal": "Journal of Electric Propulsion",
+      "note": "用高速图像追踪点火前后的发光区域，并与电压变化对照。",
+      "aliases": [
+        "阴极点火",
+        "高速摄影",
+        "空心阴极"
+      ],
+      "topics": [
+        "t1",
+        "t2"
+      ],
+      "path": "论文/阴极/2025 - 空心阴极点火过程中的放电形态.pdf",
+      "folder": "论文/阴极",
+      "related": [],
+      "preview": "对比空心阴极点火过程中出口附近的发光图像与电压波形。按首次发光、放电扩展和稳定维持三个阶段整理数据，用同一时间轴标注图像变化与电压转折点。"
+    },
+    {
+      "id": "sample-4",
+      "title": "Wave Coupling during the Evolution of Electron Drift Instability",
+      "label": "电子漂移不稳定性的演化与波间耦合",
+      "authors": [
+        "An Xu",
+        "Robin Vale"
+      ],
+      "author": "",
+      "type": "pdf",
+      "year": "2025",
+      "journal": "Physics of Plasmas",
+      "note": "将模拟过程按波谱变化分段，比较各阶段的主导模态。",
+      "aliases": [
+        "EDI发展阶段",
+        "波间耦合",
+        "EDI",
+        "波谱",
+        "模态"
+      ],
+      "topics": [
+        "t3",
+        "t4",
+        "t8"
+      ],
+      "path": "论文/不稳定性/2025 - 电子漂移不稳定性的演化与波间耦合.pdf",
+      "folder": "论文/不稳定性",
+      "related": [],
+      "preview": "从粒子模拟中提取方位向电场的时空分布，分时段计算频率与波数谱。通过比较主峰及其邻近模态的变化，讨论漂移不稳定性从线性增长到趋于饱和时的波间耦合。"
+    },
+    {
+      "id": "sample-5",
+      "title": "Joint Measurements of Rotating Spokes and Electron Transport",
+      "label": "旋转辐条与电子输运的同步观测",
+      "authors": [
+        "Noah Finch",
+        "An Xu"
+      ],
+      "author": "",
+      "type": "pdf",
+      "year": "2024",
+      "journal": "Journal of Applied Physics",
+      "note": "对照方位向发光图和电子电流，标出辐条经过探针的时刻。",
+      "aliases": [
+        "旋转辐条",
+        "电子电流",
+        "同步测量"
+      ],
+      "topics": [
+        "t0",
+        "t4",
+        "t6"
+      ],
+      "path": "论文/推力器/2024 - 旋转辐条与电子输运的同步观测.pdf",
+      "folder": "论文/推力器",
+      "related": [],
+      "preview": "将高速相机获得的方位向图像与局部电子电流记录同步，用辐条经过测量位置的时刻作触发点。统计多次经过时的电流扰动，比较不同方位位置的相位关系。"
+    },
+    {
+      "id": "sample-6",
+      "title": "Time-Frequency Analysis of Noisy Probe Signals",
+      "label": "探针信号的时频分析与噪声处理",
+      "authors": [
+        "Ming Lin (林明)",
+        "Yun He"
+      ],
+      "author": "",
+      "type": "pdf",
+      "year": "2024",
+      "journal": "Review of Scientific Instruments",
+      "note": "比较短时傅里叶变换和小波分析在短脉冲信号上的表现。",
+      "aliases": [
+        "时频分析",
+        "探针噪声",
+        "短时傅里叶",
+        "小波"
+      ],
+      "topics": [
+        "t7",
+        "t9"
+      ],
+      "path": "论文/诊断/2024 - 探针信号的时频分析与噪声处理.pdf",
+      "folder": "论文/诊断",
+      "related": [],
+      "preview": "将一段短脉冲信号叠加到不同噪声水平的背景上，分别采用短时傅里叶变换与连续小波变换估计信号的起止时刻，并比较窗长和尺度选择对识别结果的影响。"
+    },
+    {
+      "id": "sample-7",
+      "title": "Particle Simulations and Spectral Reconstruction of Ion Acoustic Waves",
+      "label": "离子声波的粒子模拟与频谱重建",
+      "authors": [
+        "Robin Vale"
+      ],
+      "author": "",
+      "type": "pdf",
+      "year": "2023",
+      "journal": "Plasma Sources Science and Technology",
+      "note": "改变采样长度，观察重建频谱中的主峰与旁瓣。",
+      "aliases": [
+        "离子声波",
+        "PIC",
+        "粒子模拟"
+      ],
+      "topics": [
+        "t5",
+        "t8",
+        "t9"
+      ],
+      "path": "论文/模拟/2023 - 离子声波的粒子模拟与频谱重建.pdf",
+      "folder": "论文/模拟",
+      "related": [],
+      "preview": "在一维粒子模拟中记录电势与离子密度的扰动。截取不同长度的时间窗，比较重建频谱中主峰的宽度和旁瓣，区分由采样条件和波动本身造成的频谱变化。"
+    },
+    {
+      "id": "sample-8",
+      "title": "Start-Up of a Compact Plasma Source",
+      "label": "微型等离子体源的启动特性",
+      "authors": [
+        "Yun He"
+      ],
+      "author": "",
+      "type": "pdf",
+      "year": "2023",
+      "journal": "Journal of Applied Physics",
+      "note": "记录不同气压下的击穿延迟，整理启动波形。",
+      "aliases": [
+        "气体击穿",
+        "微型等离子体源"
+      ],
+      "topics": [
+        "t2"
+      ],
+      "path": "论文/放电/2023 - 微型等离子体源的启动特性.pdf",
+      "folder": "论文/放电",
+      "related": [],
+      "preview": "对微型放电装置施加重复脉冲，在不同背景气压下记录端电压和电流。按统一阈值确定每次击穿的起始时刻，比较不同条件下启动延迟的分布。"
+    },
+    {
+      "id": "sample-9",
+      "title": "阅读笔记 · 探针间距与空间混叠",
+      "label": "双探针测量的相位差笔记",
+      "authors": [],
+      "author": "",
+      "type": "md",
+      "year": "2026",
+      "journal": "",
+      "note": "整理各组间距、采样频率和相位展开方法，附回看原图的顺序。",
+      "aliases": [
+        "探针间距",
+        "相位差",
+        "空间混叠"
+      ],
+      "topics": [
+        "t7",
+        "t5"
+      ],
+      "path": "笔记/2026 - 双探针测量的相位差笔记.md",
+      "folder": "笔记",
+      "related": [
+        "论文/诊断/2026 - 探针间距如何影响离子声波的色散测量.pdf"
+      ],
+      "preview": "先看探针的位置图。两支探针之间的距离记作 Δx，同一频率下的相位差记作 Δφ。\n\n换算波数时用 k = Δφ / Δx，要先确认相位有没有跨过 ±π。把三组间距的结果画在同一张图上，重点回看它们开始分开的频段。\n\n下次讨论　相干性下降时，能否只凭相位突变判定空间混叠？"
+    },
+    {
+      "id": "sample-10",
+      "title": "分析示例 · 三组测量条件",
+      "label": "三组探针间距的相位差对照",
+      "authors": [],
+      "author": "",
+      "type": "html",
+      "year": "2026",
+      "journal": "",
+      "note": "对照相位差原值和折回到主值区间的结果。",
+      "aliases": [
+        "相位主值",
+        "双探针",
+        "参数对照"
+      ],
+      "topics": [
+        "t7",
+        "t9"
+      ],
+      "path": "分析/2026 - 三组探针间距的相位差对照.html",
+      "folder": "分析",
+      "related": [
+        "论文/诊断/2026 - 探针间距如何影响离子声波的色散测量.pdf"
+      ],
+      "preview": "固定波数为 0.4 rad/mm，在三组间距下比较相位差。前两组测得的主值与原值一致。第三组跨过 π 后，记录到的主值变为负值，需要结合较小间距的数据判断周期数。",
+      "table": [
+        [
+          "间距",
+          "相位差",
+          "相位主值"
+        ],
+        [
+          "2 mm",
+          "0.80 rad",
+          "0.80 rad"
+        ],
+        [
+          "5 mm",
+          "2.00 rad",
+          "2.00 rad"
+        ],
+        [
+          "10 mm",
+          "4.00 rad",
+          "−2.28 rad"
+        ]
+      ]
+    },
+    {
+      "id": "sample-11",
+      "title": "文献讨论 · 放电电流与光强",
+      "label": "呼吸振荡组会汇报",
+      "authors": [],
+      "author": "",
+      "type": "pptx",
+      "year": "2025",
+      "journal": "",
+      "note": "汇总呼吸振荡的观测方法和需要进一步讨论的问题。",
+      "aliases": [
+        "组会",
+        "呼吸振荡",
+        "光强"
+      ],
+      "topics": [
+        "t0",
+        "t6"
+      ],
+      "path": "汇报/2025 - 呼吸振荡组会汇报.pptx",
+      "folder": "汇报",
+      "related": [
+        "论文/推力器/2026 - 霍尔推力器中的低频呼吸振荡.pdf"
+      ],
+      "preview": "01　放电电流如何划分振荡周期\n02　发光区域的时序与强度变化\n03　电流和光强的峰值是否同步\n04　讨论采样频率及周期平均窗口的选择"
+    },
+    {
+      "id": "sample-1",
+      "title": "Probe Spacing and Dispersion Measurements of Ion Acoustic Waves",
+      "label": "探针间距如何影响离子声波的色散测量",
+      "authors": [
+        "Ming Lin (林明)",
+        "Iris Reed"
+      ],
+      "author": "",
+      "type": "pdf",
+      "year": "2026",
+      "journal": "Plasma Sources Science and Technology",
+      "note": "对比三组探针间距下的相位差，讨论如何识别空间混叠。",
+      "aliases": [
+        "探针间距",
+        "空间混叠",
+        "相位差",
+        "双探针",
+        "离子声波"
+      ],
+      "topics": [
+        "t7",
+        "t5",
+        "t9"
+      ],
+      "path": "论文/备份/双探针间距-副本.pdf",
+      "folder": "论文/备份",
+      "related": [],
+      "preview": "用两支探针记录同一波动时，增大探针间距会使相位差更容易分辨，也会增加相位跨过一个周期的可能。本文选取三组探针间距，对照各频段的互谱相位与相干性，并用不同间距反演的波数是否一致来识别空间混叠。",
+      "group": "spacing"
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+const catalog=JSON.parse(document.getElementById('catalogData').textContent);
+const topicNames=catalog.topics;
+function fileLabel(i,focus=false){
+  if(i.type==='pdf')return catalog.demo?'查看摘要':focus?'打开论文 PDF ↗':'打开原文 ↗';
+  return ({md:'打开笔记',html:'查看分析',pptx:'查看汇报'})[i.type]||'打开文件 ↗';
+}
+for(const item of catalog.items){
+  item.href=catalog.demo?'#example-'+encodeURIComponent(item.path):item.path.split('/').map(encodeURIComponent).join('/');
+}
+const paths=new Map(catalog.items.map(i=>[i.path,i]));
+for(const item of catalog.items){
+  item.related=(item.related||[]).map(path=>paths.get(path)).filter(Boolean)
+    .map(i=>({label:i.label||i.title,href:i.href}));
+}
+const viewNames={all:'全部文献与资料',favorites:'我的收藏',recent:'最近打开',notes:'阅读笔记与报告'};
+const journalShort={'Physics of Plasmas':'PoP','Plasma Sources Science and Technology':'PSST','Physical Review Letters':'PRL','Physical Review E':'PRE','Journal of Applied Physics':'JAP','Applied Physics Letters':'APL','Review of Scientific Instruments':'RSI','Plasma Science and Technology':'PST','Journal of Electric Propulsion':'JEP','IEEE Transactions on Plasma Science':'IEEE TPS','Aerospace Science and Technology':'AST','Plasma Physics and Controlled Fusion':'PPCF','Journal of Plasma Physics':'JPP','Physical Review Research':'PRR','Physics of Fluids':'PoF','Machine Learning: Science and Technology':'MLST'};
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—_−]/g,' ').replace(/\s+/g,' ').trim();
+const compact=s=>norm(s).replace(/[\s\-.,:;()（）/\\+]/g,'');
+const memoryNorm=s=>compact(s).replace(/那篇|那个|这篇|文章|论文|关于|的/g,'');
+let store={favorites:[],recent:[],focus:''},storageAvailable=true;
+const storageKey='local-library-1-'+(catalog.demo?'demo':'local')+':'+location.pathname;
+try{const raw=localStorage.getItem(storageKey);if(raw){const x=JSON.parse(raw);if(Array.isArray(x.favorites)&&Array.isArray(x.recent))store={...store,...x}}localStorage.setItem('research-library-probe','1');localStorage.removeItem('research-library-probe')}catch(e){storageAvailable=false;$('storageWarning').hidden=false}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(store))}catch(e){$('storageWarning').hidden=false}}
+const cleanName = s => norm(s).replace(/(?:老师|教授)$/u, '').replace(/[^\p{L}\p{N}]/gu, '');
+const aliasGroups=catalog.aliasGroups||[];
+
+
+
+
+const fullNames = new Set(), authorTerms = new Set(), equivalents = new Map();
+function nameForms(s) {
+  const parts = norm(s).replace(/[‐‑’]/g,c=>c==='’'?"'":'-').split(/[\s,.]+/u).filter(Boolean);
+  const forms = new Set([cleanName(s)]);
+  if (parts.length > 1) {
+    const first = parts[0], last = parts.at(-1);
+    forms.add(cleanName(last + parts.slice(0,-1).join('')));
+    forms.add(cleanName(parts.slice(1).join('') + first));
+    if(parts.length>2 && parts.slice(1,-1).every(p=>p.length===1)){
+      forms.add(cleanName(first + last));
+      forms.add(cleanName(last + first));
+    }
+    const initials = parts.slice(0,-1).flatMap(p=>p.split('-')).map(p=>p[0]).join('');
+    forms.add(cleanName(initials + last));
+    forms.add(cleanName(last + initials));
+  }
+  return [...forms].filter(Boolean);
+}
+function registerEquivalents(names) {
+  // Only a complete written name connects languages; a shared surname cannot connect two people.
+  const keys = names.flatMap(name => {
+    const parts = norm(name).split(/[\s,]+/u).filter(Boolean);
+    return [cleanName(name), ...(parts.length>1 ? [cleanName(parts.at(-1)+parts.slice(0,-1).join(''))] : [])];
+  });
+  const variants = new Set(names);
+  for (const k of keys) for (const n of equivalents.get(k)||[]) variants.add(n);
+  for (const k of keys) equivalents.set(k,variants);
+}
+aliasGroups.forEach(registerEquivalents);
+const bilingualName = /^(.+?)\s*[(（]([\p{Script=Han}]{2,5})[)）]$/u;
+for (const file of catalog.items) for (const name of file.authors||[]) {
+  const bilingual = name.match(bilingualName);
+  if (bilingual) registerEquivalents(bilingual.slice(1));
+}
+function indexNames(item) {
+  const keys = new Set();
+  for (const raw of item.authors) {
+    const plain = raw.replace(/\s*[（(].+?[）)]$/u,'');
+    const variants = equivalents.get(cleanName(plain)) || [plain];
+    for (const name of variants) {
+      for (const k of nameForms(name)) { keys.add(k); fullNames.add(k); }
+      const words = norm(name).match(/[\p{L}]+/gu)||[];
+      for (const word of words) if(word.length>1) keys.add(word);
+      if (/^[\p{Script=Han}]{2,5}$/u.test(name)) keys.add(name[0]);
+    }
+  }
+  keys.forEach(k=>authorTerms.add(k));
+  return keys;
+}
+function getAuthors(group) {
+  const names = new Map();
+  for (const file of group.files) {
+    for (const name of file.authors||[]) {
+      const id = cleanName(name.split(/\s*[(（]/u)[0]);
+      if (!names.has(id) || bilingualName.test(name)) names.set(id,name);
+    }
+  }
+  // Curated and filename-derived credits remain searchable when a PDF has an incomplete byline.
+  for (const file of group.files) for (const s of (file.author||'').replace(/\s*等\s*$/u,'').split(/\s*·\s*/u)) {
+    const k=cleanName(s);
+    if (!k || names.has(k) || [...names.keys()].some(n=>n.endsWith(k)&&!s.includes(' '))) continue;
+    names.set(k,s);
+  }
+  return [...names.values()];
+}
+const topicalNameWords = new Set(['hall','langmuir','faraday','fourier','maxwell','bohm','long','young','power','ion','wave','waves','plasma']);
+function searchPlan(q) {
+  const input=keywords(q), terms=[];
+  for(let i=0;i<input.length;i++){
+    const token=input[i];
+    const field=({作者:'author',年份:'year',期刊:'journal',主题:'topic'})[token.field]||token.field;
+    let value=token.value;
+    if(!field || field==='author'){
+      for(let j=Math.min(input.length,i+5);j>i+1;j--){
+        const rest=input.slice(i+1,j);
+        if(rest.some(t=>t.field)) continue;
+        const joined=[value,...rest.map(t=>t.value)].join(' ');
+        if(fullNames.has(cleanName(joined))){value=joined;i=j-1;break;}
+      }
+    }
+    const personKey=cleanName(value);
+    const person=field==='author'||(!field && authorTerms.has(personKey) && !topicalNameWords.has(personKey));
+    terms.push({field,value:memoryNorm(value), person, personKey});
+  }
+  return terms;
+}
+function score(item, terms) {
+  let sum=0;
+  for(const t of terms){
+    if(!t.value) continue;
+    if(t.person){
+      if(item._authorKeys.has(t.personKey)){sum+=120;continue;}
+      if(!t.field && item.type!=='pdf'){
+        const title=norm(item.title+' '+item.label);
+        const mentioned=/^[a-z0-9]+$/.test(t.personKey)
+          ? (title.match(/[a-z0-9]+/g)||[]).includes(t.personKey)
+          : memoryNorm(title).includes(t.value);
+        if(mentioned){sum+=40;continue;}
+      }
+      return -1;
+    }
+    let source=item._compact;
+    if(t.field==='year') {if(String(item.year)!==t.value)return -1;sum+=20;continue;}
+    if(t.field==='topic') source=item._topicText;
+    if(t.field==='journal') source=memoryNorm(item.journal+' '+item.journalFull);
+    if(!source.includes(t.value))return -1;
+    sum+=memoryNorm(item.label).includes(t.value)?80:item.aliases.some(a=>memoryNorm(a).includes(t.value))?65:memoryNorm(item.title).includes(t.value)?40:10;
+  }
+  return sum;
+}
+function libraryWide(terms) {
+  if(!state.q.trim() || state.scope==='within') return false;
+  if(state.scope==='all') return true;
+  return Boolean(state.topic && terms.some(t=>t.person));
+}
+function filtered(terms=searchPlan(state.q)){
+  const wide=libraryWide(terms);
+  const records=items.filter(i=>wide||!state.topic||i.topics.includes(state.topic))
+    .filter(i=>!state.type||i.type===state.type).filter(i=>!state.year||String(i.year)===state.year)
+    .filter(i=>!state.journal||i.journal===state.journal).filter(i=>!state.folder||i.files.some(f=>f.folderGroup===state.folder))
+    .filter(i=>wide || (state.view==='favorites'?store.favorites.includes(i.id):state.view==='recent'?store.recent.some(x=>x.id===i.id):state.view==='notes'?i.type!=='pdf':true))
+    .map(i=>({i,s:score(i,terms)})).filter(x=>x.s>=0);
+  records.sort((a,b)=>{
+    if(state.sort==='author')return (a.i.author||'zzzz').localeCompare(b.i.author||'zzzz');
+    if(state.sort==='year')return (+b.i.year||0)-(+a.i.year||0);
+    if(state.q&&a.s!==b.s)return b.s-a.s;
+    if(state.view==='recent'&&!wide)return store.recent.findIndex(x=>x.id===a.i.id)-store.recent.findIndex(x=>x.id===b.i.id);
+    return Number(b.i.type==='pdf')-Number(a.i.type==='pdf')||Number(Boolean(b.i.label))-Number(Boolean(a.i.label))||(+b.i.year||0)-(+a.i.year||0)||a.i.title.localeCompare(b.i.title);
+  });
+  return records.map(x=>x.i);
+}
+
+const groups=new Map();
+catalog.items.forEach(item=>{if(!item.topics.length)item.topics=['other'];item.folderGroup=item.path.split('/').slice(0,-1).join('/')||'根目录';item.journalFull=item.journal;item.journal=Object.hasOwn(journalShort,item.journal)?journalShort[item.journal]:item.journal;item.aliases=[...item.aliases,item.journalFull,item.journal];const key=item.group||item.id;if(!groups.has(key))groups.set(key,{...item,files:[],topics:[],aliases:[],related:[]});const g=groups.get(key);g.files.push(item);if(!g.year&&item.year)g.year=item.year;if(!g.journal&&item.journal){g.journal=item.journal;g.journalFull=item.journalFull;}if(item.preferred_version){for(const field of ['href','folder','author','year','journal','journalFull','label','note'])g[field]=item[field]}g.topics=[...new Set([...g.topics,...item.topics])];g.aliases=[...new Set([...g.aliases,...item.aliases])];g.related.push(...(item.related||[]));if(item.label&&!g.label)g.label=item.label;if(item.note&&!g.note)g.note=item.note;});
+const items=[...groups.values()];
+const topicText=t=>topicNames[t]||'';
+items.forEach(i=>{
+  i.related=[...new Map(i.related.map(r=>[r.href,r])).values()];
+  i.authors=getAuthors(i);
+  i._authorKeys=indexNames(i);
+  if(!i.author && i.authors.length)i.author=i.authors.slice(0,2).join(' · ')+(i.authors.length>2?' 等':'');
+  i._topicText=memoryNorm(i.topics.map(topicText).join(' '));
+  i._text=[i.author,...i.authors,i.year,i.journal,i.title,i.label,i.note,...i.aliases,...i.topics.map(topicText),...i.files.map(f=>f.path)].join(' ');
+  i._norm=norm(i._text);i._compact=memoryNorm(i._text);
+});
+const byId=new Map(items.map(i=>[i.id,i]));const firstPaper=items.find(i=>i.type==='pdf'&&i.related.length)||items.find(i=>i.type==='pdf')||items[0];
+let state={view:'all',topic:'',q:'',scope:'',type:'',year:'',journal:'',folder:'',sort:'relevance',page:1};const perPage=10;
+function writeHash(){const p=new URLSearchParams();for(const k of ['view','topic','q','scope','type','year','journal','folder','sort'])if(state[k]&&state[k]!==({view:'all',sort:'relevance'}[k]))p.set(k,state[k]);try{history.replaceState(null,'','#'+p.toString())}catch(e){}}
+function readHash(){const p=new URLSearchParams(location.hash.slice(1));Object.assign(state,{view:'all',topic:'',q:'',scope:'',type:'',year:'',journal:'',folder:'',sort:'relevance'});for(const k of ['view','topic','q','scope','type','year','journal','folder','sort'])if(p.has(k))state[k]=p.get(k);if(!Object.hasOwn(viewNames,state.view))state.view='all';if(state.topic&&!Object.hasOwn(topicNames,state.topic))state.topic='';}
+function saveOpen(id){store.recent=[{id,at:new Date().toISOString()},...store.recent.filter(x=>x.id!==id)].slice(0,60);persist();if(state.view==='recent')render();else renderNav()}
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,2200)}
+function keywords(q){const out=[];const re=/(作者|author|年份|year|期刊|journal|主题|topic)\s*[:：]\s*("[^"]+"|[^\s]+)|"([^"]+)"|([^\s]+)/gi;let m;while((m=re.exec(q))!==null)out.push(m[1]?{field:m[1].toLowerCase(),value:m[2].replace(/^"|"$/g,'')}:{field:'',value:m[3]||m[4]});return out;}
+function renderNav(){const vcount=v=>v==='all'?items.length:v==='favorites'?items.filter(i=>store.favorites.includes(i.id)).length:v==='recent'?store.recent.filter(x=>byId.has(x.id)).length:items.filter(i=>i.type!=='pdf').length;$('views').innerHTML=Object.entries(viewNames).map(([v,n])=>`<button class="navbtn ${state.view===v&&!state.topic?'active':''}" data-view="${v}">${esc(n)}<small>${vcount(v)}</small></button>`).join('');$('topics').innerHTML=Object.entries(topicNames).map(([t,n])=>`<button class="navbtn ${state.topic===t?'active':''}" data-topic="${t}">${esc(n)}<small>${items.filter(i=>i.topics.includes(t)).length}</small></button>`).join('');$('mobileNav').innerHTML='<optgroup label="常用入口">'+Object.entries(viewNames).map(([v,n])=>`<option value="view:${v}">${esc(n)}</option>`).join('')+'</optgroup><optgroup label="研究主题">'+Object.entries(topicNames).map(([t,n])=>`<option value="topic:${t}">${esc(n)}</option>`).join('')+'</optgroup>';$('mobileNav').value=state.topic?'topic:'+state.topic:'view:'+state.view;}
+function renderFocus(){const i=byId.get(store.focus)||firstPaper;if(!i){$('focus').hidden=true;return}const related=i.related.slice(0,3);$('focus').innerHTML=`<div class="focus-main"><div class="focus-top"><b>正在阅读</b><span>${esc([i.author,i.year,i.journal].filter(Boolean).join(' · '))}</span></div><div class="focus-title">${esc(i.label||i.title)}</div>${i.label?`<p class="focus-en">${esc(i.title)}</p>`:''}<div class="actions"><a class="btn primary" href="${esc(i.href)}" target="_blank" rel="noopener" data-open="${i.id}">${fileLabel(i,true)}</a><button class="btn" data-detail="${i.id}">详情与文件位置</button><button class="btn text" data-topic="${i.topics[0]||'other'}">查看同主题文献 →</button></div></div><div class="focus-side"><b>${i.type==='pdf'?'相关笔记与分析':'相关资料'}</b>${related.length?related.map(r=>`<a href="${esc(r.href)}" target="_blank" rel="noopener">${esc(r.label)} ↗</a>`).join(''):'<small>尚未关联独立阅读笔记</small>'}<small>在“详情”中切换正在阅读的文章</small></div>`;}
+function card(i){const saved=store.favorites.includes(i.id);return `<article class="paper" data-id="${i.id}"><div class="paper-top"><div class="meta"><span class="kind">${esc(i.type.toUpperCase())}</span><span>${esc([i.author,i.year,i.journal].filter(Boolean).join(' · ')||i.folder)}</span></div><button class="star ${saved?'saved':''}" data-star="${i.id}" aria-label="${saved?'取消收藏':'收藏'}：${esc(i.label||i.title)}" aria-pressed="${saved}">${saved?'★':'☆'}</button></div><h3><button data-detail="${i.id}">${esc(i.label||i.title)}</button></h3>${i.label?`<p class="english">${esc(i.title)}</p>`:''}${i.note?`<p class="note">${esc(i.note)}</p>`:''}<div class="tags">${i.topics.filter((t,n)=>n<3).map(t=>`<button class="tag" data-topic="${t}">${esc(topicNames[t])}</button>`).join('')}</div><div class="paper-foot"><div class="actions"><a class="btn" href="${esc(i.href)}" target="_blank" rel="noopener" data-open="${i.id}">${fileLabel(i)}</a><button class="btn text" data-detail="${i.id}">详情${i.files.length>1?' · '+i.files.length+' 个文件':''}</button></div><small>${i.related.length?'有关联资料':''}</small></div></article>`}
+function render(){renderNav();if($('search').value!==state.q)$('search').value=state.q;$('typeFilter').value=state.type;$('yearFilter').value=state.year;$('journalFilter').value=state.journal;$('folderFilter').value=state.folder;$('sort').value=state.sort;$('clearSearch').hidden=!state.q;const terms=searchPlan(state.q),wide=libraryWide(terms);$('scopeControl').hidden=!state.q.trim()||(!state.topic&&state.view==='all');$('searchAll').setAttribute('aria-pressed',String(wide));$('searchWithin').setAttribute('aria-pressed',String(!wide));$('searchWithin').textContent=state.topic?topicNames[state.topic]:viewNames[state.view];const a=filtered(terms),pages=Math.max(1,Math.ceil(a.length/perPage));state.page=Math.min(state.page,pages);$('resultTitle').textContent=wide?'全部文献与资料':state.topic?topicNames[state.topic]:viewNames[state.view];$('resultCount').textContent=`${a.length} 条结果${a.length?' · '+a.reduce((s,i)=>s+i.files.length,0)+' 个文件':''}`;$('results').innerHTML=a.slice((state.page-1)*perPage,state.page*perPage).map(card).join('');$('empty').hidden=!!a.length;if(!a.length){const text=!items.length?'文献库中还没有条目。':state.view==='recent'&&!state.q?'从这里打开第一篇文章后，最近记录会显示在这里。':state.view==='favorites'&&!state.q?'点击文献卡片右上角的星标，把常用文章放到这里。':'试试作者名、标题片段或别名，也可以清除当前筛选。';$('empty').innerHTML='<h2>'+(items.length?'暂时没有匹配结果':'等待第一篇文献')+'</h2><p>'+text+'</p><button class="btn" data-reset>查看全部文献</button>'}$('pagination').innerHTML=pages>1?`<button class="btn" data-page="${state.page-1}" ${state.page===1?'disabled':''}>上一页</button><span>${state.page} / ${pages}</span><button class="btn" data-page="${state.page+1}" ${state.page===pages?'disabled':''}>下一页</button>`:'';writeHash();}
+function selectView(v){state.scope=state.q?'within':'';state.view=v;state.topic='';state.page=1;render()}
+function selectTopic(t){state.scope=state.q?'within':'';state.topic=t;state.view='all';state.page=1;render()}
+function reset(){state={view:'all',topic:'',q:'',scope:'',type:'',year:'',journal:'',folder:'',sort:'relevance',page:1};render()}
+function detail(id){const i=byId.get(id);if(!i)return;$('detailBody').innerHTML=`<div class="dialog-top"><span class="eyebrow">${esc([i.author,i.year,i.journal].filter(Boolean).join(' · ')||'本地文件')}</span><button class="close" data-close aria-label="关闭详情">×</button></div><h2 class="detail-title">${esc(i.label||i.title)}</h2>${i.label?`<p class="detail-en">${esc(i.title)}</p>`:''}${i.note?`<p>${esc(i.note)}</p>`:''}<div class="actions"><button class="btn primary" data-focus="${i.id}">设为正在阅读</button><button class="btn" data-star="${i.id}">${store.favorites.includes(i.id)?'★ 已收藏':'☆ 收藏'}</button></div>${i.authors.length?'<div class="detail-label">作者</div><p>'+esc(i.authors.join(' · '))+'</p>':''}<div class="detail-label">${i.files.length>1?'同题文件':'文件位置'}</div>${i.files.map(f=>`<div class="file-row"><a href="${esc(f.href)}" target="_blank" rel="noopener" data-open="${i.id}">${esc(f.path.split('/').pop())} ↗</a><p>${esc(f.path)}</p><button class="btn" data-copy="${esc(f.path)}">复制相对路径</button></div>`).join('')}${i.related.length?'<div class="detail-label">关联阅读与分析</div><div class="detail-links">'+i.related.map(r=>`<a href="${esc(r.href)}" target="_blank" rel="noopener">${esc(r.label)} ↗</a>`).join('')+'</div>':''}<div class="detail-label">研究主题</div><p>${esc(i.topics.map(t=>topicNames[t]).join(' · '))}</p><div class="detail-label">可用这些词找到它</div><p class="detail-alias">${esc(i.aliases.join(' · ')||i.title)}</p>`;if(!$('detail').open)$('detail').showModal();}
+async function copyPath(s){try{await navigator.clipboard.writeText(s);toast('已复制相对路径')}catch(e){const ta=document.createElement('textarea');ta.value=s;$('detailBody').appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();toast(ok?'已复制相对路径':'可直接选中上方路径复制')}}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-view],[data-topic],[data-query],[data-detail],[data-star],[data-open],[data-focus],[data-close],[data-copy],[data-page],[data-reset]');if(!el)return;const d=el.dataset;if(d.view)selectView(d.view);else if(d.topic)selectTopic(d.topic);else if(d.query){reset();state.q=d.query;render();$('search').focus()}else if(d.detail)detail(d.detail);else if(d.star){store.favorites=store.favorites.includes(d.star)?store.favorites.filter(x=>x!==d.star):[...store.favorites,d.star];persist();render();if($('detail').open){$('detail').close();detail(d.star)}}else if(d.open)saveOpen(d.open);else if(d.focus){store.focus=d.focus;persist();renderFocus();$('detail').close();toast('已更新正在阅读')}else if('close'in d)$('detail').close();else if(d.copy)copyPath(d.copy);else if(d.page){state.page=+d.page;render();$('search').scrollIntoView({behavior:'smooth',block:'start'})}else if('reset'in d)reset();});
+function updateSearch(){
+  const value=$('search').value;
+  if(state.q===value)return;
+  if(!value.trim()||!state.q.trim())state.scope='';
+  state.q=value;state.page=1;render();
+}
+for(const event of ['input','compositionend','search'])$('search').addEventListener(event,updateSearch);
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)updateSearch()});
+$('searchAll').onclick=()=>{state.scope='all';state.page=1;render()};
+$('searchWithin').onclick=()=>{state.scope='within';state.page=1;render()};
+$('clearSearch').onclick=()=>{state.q='';state.scope='';state.page=1;render();$('search').focus()};$('reset').onclick=reset;
+for(const [id,key] of [['typeFilter','type'],['yearFilter','year'],['journalFilter','journal'],['folderFilter','folder'],['sort','sort']])$(id).onchange=e=>{state[key]=e.target.value;state.page=1;render()};
+$('mobileNav').onchange=e=>{const [kind,val]=e.target.value.split(':');kind==='topic'?selectTopic(val):selectView(val)};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$('detail').open){e.preventDefault();$('search').focus()}if(e.key==='Escape'&&!$('detail').open&&document.activeElement===$('search')){state.q='';state.scope='';state.page=1;render()}});
+$('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});
+if(catalog.quick?.length){
+  $('quick').hidden=false;
+  $('quick').innerHTML='<span>试着搜</span>'+catalog.quick.slice(0,6).map(q=>`<button class="chip" data-query="${esc(q)}">${esc(q)}</button>`).join('');
+}
+$('exportButton').onclick=()=>{const blob=new Blob([JSON.stringify({version:2,...store},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='文献阅读记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('importButton').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.favorites)||!Array.isArray(x.recent))throw Error();store.favorites=[...new Set([...store.favorites,...x.favorites.filter(id=>byId.has(id))])];const valid=x.recent.filter(r=>r&&byId.has(r.id)&&typeof r.at==='string');store.recent=[...new Map([...store.recent,...valid].sort((a,b)=>b.at.localeCompare(a.at)).map(r=>[r.id,r])).values()].slice(0,60);if(byId.has(x.focus))store.focus=x.focus;persist();renderFocus();render();toast('记录已导入')}catch(err){toast('无法读取记录，请选择导出的JSON文件')}e.target.value=''};
+for(const y of [...new Set(items.map(i=>i.year).filter(Boolean))].sort((a,b)=>b-a))$('yearFilter').add(new Option(y,y));for(const j of [...new Set(items.map(i=>i.journal).filter(Boolean))].sort())$('journalFilter').add(new Option(j,j));
+for(const folder of [...new Set(catalog.items.map(i=>i.folderGroup))].sort())$('folderFilter').add(new Option(folder,folder));
+$('inventory').innerHTML=`<strong>${items.filter(i=>i.type==='pdf').length}</strong> 篇论文条目<br>${catalog.items.length} 个${catalog.demo?'示例':'本地'}文件 · 含笔记与报告`;$('indexInfo').textContent=catalog.demo?'文献导航样板':'索引更新 '+catalog.generated.slice(0,10);readHash();renderFocus();render();window.addEventListener('hashchange',()=>{readHash();state.page=1;render()});
+</script>
+<script>
+// 样板用内嵌内容预览，实际文献库直接打开相对路径。
+if(catalog.demo) document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#example-"]');
+  if(!a)return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const record=paths.get(decodeURIComponent(a.getAttribute('href').slice('#example-'.length)));
+  if(!record)return;
+  const i=byId.get(record.id);
+  saveOpen(i.id);
+  const label=({pdf:'论文摘要',md:'阅读笔记',html:'数据分析',pptx:'汇报提纲'})[i.type];
+  const table=record.table?'<table style="width:100%;border-collapse:collapse;margin:0 0 24px">'+record.table.map((row,n)=>
+     '<tr style="border-bottom:1px solid var(--line);background:'+(n?'white':'var(--pale)')+'">'+row.map(c=>'<td style="text-align:center;padding:8px 2px">'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>':'';
+  $('detailBody').innerHTML=`
+    <div class="dialog-top">
+      <span class="eyebrow">${esc([i.author,i.year,i.journal].filter(Boolean).join(' · '))}</span>
+      <button class="close" data-close aria-label="关闭">×</button>
+    </div>
+    <h2 class="detail-title">${esc(i.label||i.title)}</h2>
+    <p class="detail-en">${esc(i.title)}</p>
+    <div class="preview-caption">${label} · 虚构示例</div>
+    <div class="preview-content">${esc(record.preview)}</div>${table}
+    ${i.related.length?'<div class="detail-links" style="margin-bottom:20px">'+i.related.map(r=>`<a href="${esc(r.href)}">${esc(r.label)} ↗</a>`).join('')+'</div>':''}
+    <div class="actions"><button class="btn primary" data-close>返回导航</button><button class="btn" data-detail="${i.id}">条目详情</button></div>`;
+  if(!$('detail').open)$('detail').showModal();
+  $('detail').scrollTop=0;
+},true);
+</script>
+</body></html>
